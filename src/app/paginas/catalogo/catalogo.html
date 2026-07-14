@@ -1,0 +1,14 @@
+<h2 class="mb-4 text-center">Nuestro Catálogo de Ropa</h2>
+<div class="row">
+  @for (prenda of listaPrendas; track prenda.id) {
+    <div class="col-md-4 mb-4">
+      
+      <app-prenda-card 
+        [prenda]="prenda" 
+        (onEliminar)="eliminarPrenda($event)"
+        (onEditar)="prepararEdicion($event)">
+      </app-prenda-card>
+
+    </div>
+  }
+</div>

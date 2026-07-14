@@ -1,0 +1,45 @@
+<div class="card h-100 shadow-sm position-relative">
+
+  @if (prenda.oferta) {
+    <span class="badge bg-danger position-absolute top-0 start-0 m-2">¡LIQUIDACIÓN!</span>
+  }
+
+  <img [src]="prenda.imagen" class="card-img-top img-prenda" [alt]="prenda.nombre">
+
+  <div class="card-body d-flex flex-column">
+    <span class="text-muted small text-uppercase">{{ prenda.categoria }}</span>
+    <h5 class="card-title my-1">{{ prenda.nombre }}</h5>
+    <h4 class="text-success font-weight-bold">${{ prenda.precio | currency:'ARS':'symbol':'1.0-0' }}</h4>
+
+    <div class="mt-auto">
+      @if (prenda.stock > 0) {
+        <p class="text-muted small mb-2">Disponibles: {{ prenda.stock }} u.</p>
+        
+        <!-- Acciones cuando SÍ hay stock -->
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary flex-grow-1" (click)="agregarAlCarrito()">
+            Comprar
+          </button>
+          <!-- Botón Editar (Lápiz) -->
+          <button class="btn btn-outline-warning" (click)="editar()">✏️</button>
+          <!-- Botón Eliminar -->
+          <button class="btn btn-outline-danger" (click)="eliminar()">🗑️</button>
+        </div>
+
+      } @else {
+        <p class="text-danger font-weight-bold my-2">SIN STOCK DISPONIBLE</p>
+        
+        <!-- Acciones cuando NO hay stock -->
+        <div class="d-flex gap-2">
+          <button class="btn btn-secondary flex-grow-1" disabled>
+            Agotado
+          </button>
+          <!-- Botón Editar (Lápiz) -->
+          <button class="btn btn-outline-warning" (click)="editar()">✏️</button>
+          <!-- Botón Eliminar -->
+          <button class="btn btn-outline-danger" (click)="eliminar()">🗑️</button>
+        </div>
+      }
+    </div>  
+  </div>
+</div>

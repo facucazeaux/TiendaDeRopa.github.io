@@ -1,0 +1,13 @@
+.img-prenda {
+  height: 250px;
+  object-fit: cover; /* Hace que la imagen se adapte sin deformarse */
+  background-color: #f8f9fa;
+}
+
+.card {
+  transition: transform 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-5px); /* Efecto de levante cuando pasás el mouse */
+  }
+}

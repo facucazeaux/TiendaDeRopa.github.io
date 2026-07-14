@@ -1,0 +1,61 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4 shadow-sm">
+        <h3 class="mb-4 text-center">
+          {{ esEdicion ? '✏️ Editar Prenda' : '✍️ Cargar Nueva Prenda' }}
+        </h3>
+        
+        <form [formGroup]="prendaForm" (ngSubmit)="guardarPrenda()">
+          
+          <div class="mb-3">
+            <label class="form-label">Nombre de la Prenda</label>
+            <input type="text" class="form-control" formControlName="nombre">
+            @if (prendaForm.get('nombre')?.invalid && prendaForm.get('nombre')?.touched) {
+              <small class="text-danger">El nombre es obligatorio (mínimo 4 caracteres).</small>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Categoría</label>
+            <select class="form-select" formControlName="categoria">
+              <option value="" disabled selected>Seleccioná una categoría...</option>
+              <option value="Remeras">Remeras</option>
+              <option value="Pantalones">Pantalones</option>
+              <option value="Camperas">Camperas</option>
+              <option value="Buzos">Buzos</option>
+            </select>
+            @if (prendaForm.get('categoria')?.invalid && prendaForm.get('categoria')?.touched) {
+              <small class="text-danger">Seleccionar una categoría es obligatorio.</small>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Precio</label>
+            <input type="number" class="form-control" formControlName="precio">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">URL de la Imagen</label>
+            <input type="text" class="form-control" formControlName="imagen" placeholder="https://ejemplo.com/foto.jpg">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Stock Inicial</label>
+            <input type="number" class="form-control" formControlName="stock">
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="ofertaCheck" formControlName="oferta">
+            <label class="form-check-label" for="ofertaCheck">¿Está en liquidación / oferta?</label>
+          </div>
+
+          <button type="submit" class="btn btn-dark w-100" [disabled]="prendaForm.invalid">
+            {{ esEdicion ? 'Actualizar Prenda' : 'Guardar Prenda' }}
+          </button>
+          
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
