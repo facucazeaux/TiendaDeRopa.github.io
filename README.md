@@ -1,59 +1,32 @@
-# TiendaRopa
+# 
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.11.
+Trabajo Práctico Final — Seminario Angular 2026
 
-## Development server
+## Sobre el proyecto
 
-To start a local development server, run:
+Para este trabajo elegí armar una tienda de ropa online. La idea fue simular un catálogo real: se puede ver la ropa disponible, cargar prendas nuevas, editarlas, eliminarlas y hasta "comprar" (lo que descuenta el stock automáticamente). Todo esto contra una API simulada con MockAPI, para practicar el consumo de una API externa con HttpClient tal como pedía el enunciado.
 
-```bash
-ng serve
-```
+La app tiene dos secciones principales:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+* **Catálogo**: muestra todas las prendas cargadas, con su precio, categoría, stock disponible y una etiqueta de "liquidación" para las que están en oferta. Desde acá se puede comprar, editar o eliminar cada prenda.
+* **Contacto / Admin**: un formulario reactivo con validaciones para cargar prendas nuevas o editar una existente (el mismo formulario cumple las dos funciones, dependiendo de si venís de "editar" una prenda del catálogo o entrás directo a cargar una nueva).
 
-## Code scaffolding
+## Funcionalidades implementadas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+* **GET**: carga el catálogo completo desde MockAPI al entrar a la app.
+* **POST**: alta de una prenda nueva desde el formulario de contacto.
+* **PUT**: se usa en dos lugares distintos — al editar una prenda desde el catálogo, y automáticamente al "comprar" una prenda (descuenta stock).
+* **DELETE**: eliminar una prenda del catálogo.
+* **Formulario reactivo** con validaciones (campos requeridos, mínimos de caracteres, valores numéricos mínimos).
 
-```bash
-ng generate component component-name
-```
+## StackBlitz
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Proyecto editable: `https://stackblitz.com/edit/angular-ivy-nn`
 
-```bash
-ng generate --help
-```
+## Datos del estudiante
 
-## Building
+* **Nombre y Apellido:** *Facundo Cazeaux*
+* **DNI:** *45890408*
+* **Email:** *facundocazeaux04@gmail.com*
+* **Sede:** Tandil
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
