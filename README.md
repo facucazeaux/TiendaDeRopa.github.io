@@ -21,7 +21,7 @@ La app tiene dos secciones principales:
 
 ## StackBlitz
 
-Proyecto editable: 'https://stackblitz.com/~/github.com/facucazeaux/TiendaDeRopa'
+Proyecto editable: 'https://stackblitz.com/~/github.com/facucazeaux/TiendaDeRopa.github.io'
 
 ## Datos del estudiante
 
