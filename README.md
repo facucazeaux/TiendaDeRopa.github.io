@@ -21,7 +21,7 @@ La app tiene dos secciones principales:
 
 ## StackBlitz
 
-Proyecto editable: `https://stackblitz.com/edit/angular-ivy-nn`
+Proyecto editable: 'https://stackblitz.com/~/github.com/facucazeaux/TiendaDeRopa'
 
 ## Datos del estudiante
 
